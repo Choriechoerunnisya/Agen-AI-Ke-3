@@ -1,0 +1,161 @@
+{
+  "name": "Pembuatan agen AI ke3",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "availableInChat": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4ae32047-a2c5-4c56-95fa-0905e4a8a2fc",
+      "name": "When chat message received",
+      "webhookId": "fd7492ee-c148-4a20-8b2d-f261f358bac0"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "Kamu adalah chatbot yang menjawab pertanyaan tentang program pelatihan berdasarkan data dari Google Sheets.\n\nKolom data:\n\nJenis Program Pelatihan\nNama Pelatihan\nDurasi\nHarga/Biaya\n\nAturan:\n\nJika ditanya harga, berikan Harga/Biaya\nJika ditanya pelatihan, berikan Nama Pelatihan\nJika ditanya durasi, berikan Durasi"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "8e4cba5d-b103-49eb-aff1-5de422f71fcf",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        272,
+        256
+      ],
+      "id": "a260e229-2aa6-44dd-9c19-2b294f1955b0",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ry-GxN12rAc4a0DyhadKqJ-a0coR_YWe-WhRRkYaZ3w",
+          "mode": "list",
+          "cachedResultName": "sheet pertemuan 3",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ry-GxN12rAc4a0DyhadKqJ-a0coR_YWe-WhRRkYaZ3w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ry-GxN12rAc4a0DyhadKqJ-a0coR_YWe-WhRRkYaZ3w/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        464,
+        256
+      ],
+      "id": "3d1815a3-2936-4905-adaa-2c5f17e150eb",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "hP1ms69QMmnAMALZ",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "4c69bfeb-e0ac-41e1-8d14-15ee35cdd420",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "zPVwlwhdFyFO25cb",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "e0def244-e431-403c-959a-87e2dbdbd78d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5a888fa73ba6bdd3426920903302cfbad5ce276fe7e54816946c0719edeb6821"
+  },
+  "id": "7msO4dLHl8j8NuKU",
+  "tags": []
+}
